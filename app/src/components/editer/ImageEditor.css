@@ -1,0 +1,250 @@
+/* ImageEditor.css */
+
+/* Base Container */
+.editor-wrapper {
+  display: flex;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  background-color: var(--light);
+  min-height: 100vh;
+  color: var(--text);
+  font-family: var(--font-main);
+  line-height: var(--line-height);
+}
+
+/* Editor Canvas */
+.editor-canvas {
+  position: relative;
+  flex: 1;
+  border: 1px solid var(--medium-gray);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: move;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.editable-image {
+  display: block;
+  width: auto !important; /* Override conflicting styles */
+  height: auto !important;
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+.draggable-text {
+  position: absolute;
+  cursor: grab;
+  user-select: none;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.draggable-text:active {
+  cursor: grabbing;
+}
+
+/* Controls Panel */
+.controls {
+  width: 300px;
+  padding: var(--space-md);
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.controls label {
+  font-weight: 500;
+  color: var(--text);
+  margin-top: var(--space-sm);
+}
+
+.controls input[type="text"],
+.controls input[type="color"],
+.controls select {
+  width: 100%;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--medium-gray);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-main);
+  transition: all var(--transition-fast);
+}
+
+.controls input[type="text"]:focus,
+.controls select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.2);
+}
+
+.controls input[type="range"] {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--light-gray);
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.controls input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+}
+
+/* Color Swatches */
+.color-swatches {
+  display: flex;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+
+.color-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform var(--transition-fast);
+}
+
+.color-swatch:hover {
+  transform: scale(1.1);
+}
+
+.color-swatch.selected {
+  border-color: var(--text);
+  transform: scale(1.1);
+}
+
+/* Design Selector */
+.design-selector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+
+.design-option {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all var(--transition-fast);
+  border: 1px solid var(--medium-gray);
+}
+
+.design-option:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.design-option.selected {
+  border: 2px solid var(--primary);
+  box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.2);
+}
+
+/* Save Button */
+.controls button {
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+  margin-top: var(--space-md);
+}
+
+.controls button:hover {
+  background-color: var(--primary-dark);
+}
+
+/* Modal Styles */
+.modal-overlay {
+  margin-top: 2%;
+  margin-bottom: 1%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--black-transparent);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-con {
+  background: var(--white);
+  border-radius: 2px;
+  box-shadow: var(--shadow-xl);
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  padding-bottom: 20px;
+}
+
+
+
+.close-button {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text-light);
+  transition: color var(--transition-fast);
+}
+
+.close-button:hover {
+  color: var(--text);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+  .editor-wrapper {
+    flex-direction: column;
+  }
+  
+  .controls {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+ 
+  .design-selector {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .editor-wrapper {
+    padding: var(--space-md);
+  }
+  
+
+  
+  .design-selector {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ImageEditor.css - Modern Gradient Styling Integrated from Home.css */

@@ -1,0 +1,329 @@
+/* PaymentReports.css */
+
+/* Base Container */
+.payment-reports-container {
+  margin-left: 270px;
+  padding: var(--space-lg);
+  background-color: var(--light);
+  min-height: 100vh;
+  color: var(--text);
+  font-family: var(--font-main);
+  line-height: var(--line-height);
+  transition: margin-left 0.3s ease;
+}
+
+.admin-sidebar.collapsed ~ main .payment-reports-container {
+  margin-left: 80px;
+}
+
+/* Header Section */
+.header-container {
+  margin-bottom: var(--space-xl);
+}
+
+.header-container h1 {
+  font-family: var(--font-alt);
+  font-weight: 600;
+  margin-bottom: var(--space-sm);
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-description {
+  color: var(--text-light);
+  margin: 0;
+}
+
+/* Main Content Layout */
+.reports-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+/* Users Table */
+.users-table-container {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.users-table th {
+  text-align: left;
+  padding: var(--space-md);
+  background-color: var(--light-gray);
+  color: var(--text-light);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.users-table td {
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--light-gray);
+  vertical-align: middle;
+}
+
+.users-table tr:last-child td {
+  border-bottom: none;
+}
+
+.users-table tr:hover {
+  background-color: rgba(67, 97, 238, 0.05);
+}
+
+.users-table tr.active {
+  background-color: rgba(67, 97, 238, 0.1);
+}
+
+/* User Info Cells */
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.user-email {
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
+
+/* Plans List */
+.plans-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.plan-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.plan-type {
+  font-weight: 500;
+}
+
+.plan-count {
+  color: var(--text-light);
+  font-size: 0.85rem;
+}
+
+/* Payment Amount */
+.total-payment {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* View Details Button */
+.viewdetail {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0.5rem 1rem;
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.viewdetail:hover {
+  background-color: var(--primary-dark);
+}
+
+.chevron-icon {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+/* Plan Details Section */
+.plan-details-section {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-lg);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--light-gray);
+}
+
+.section-header h2 {
+  font-size: 1.5rem;
+  color: var(--text);
+  margin: 0;
+}
+
+.total-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.summary-label {
+  color: var(--text-light);
+}
+
+.summary-amount {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* Plans Table */
+.details-table-container {
+  overflow-x: auto;
+}
+
+.plans-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.plans-table th {
+  text-align: left;
+  padding: var(--space-md);
+  background-color: var(--light-gray);
+  color: var(--text-light);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.plans-table td {
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--light-gray);
+  vertical-align: middle;
+}
+
+.plans-table tr:last-child td {
+  border-bottom: none;
+}
+
+.plans-table tr:hover {
+  background-color: rgba(67, 97, 238, 0.05);
+}
+
+/* Plan Badges */
+.plan-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-xl);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--dark-gray);
+}
+
+.plan-10posts {
+  background-color: #4361ee;
+}
+
+.plan-20posts {
+  background-color: #3f37c9;
+}
+
+.plan-30posts {
+  background-color: #4cc9f0;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+  .payment-reports-container {
+    margin-left: 80px;
+  }
+  
+  .admin-sidebar.collapsed ~ main .payment-reports-container {
+    margin-left: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+  
+  .user-col {
+    min-width: 200px;
+  }
+  
+  .plans-col {
+    min-width: 150px;
+  }
+  
+  .payment-col {
+    min-width: 100px;
+  }
+}
+
+@media (max-width: 576px) {
+  .payment-reports-container {
+    padding: var(--space-md);
+    margin-left: 0;
+  }
+  
+  .admin-sidebar.collapsed ~ main .payment-reports-container {
+    margin-left: 0;
+  }
+  
+  .users-table th, 
+  .users-table td,
+  .plans-table th,
+  .plans-table td {
+    padding: var(--space-sm);
+  }
+  
+  .viewdetail {
+    padding: 0.5rem;
+  }
+  
+  .chevron-icon {
+    display: none;
+  }
+}

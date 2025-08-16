@@ -1,0 +1,9 @@
+/* General Body Styling */
+body {
+  margin: 0;
+  flex-direction: column;
+  overflow: hidden;
+  overflow-y: scroll;
+  width: 100%;
+}
+

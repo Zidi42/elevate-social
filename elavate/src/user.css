@@ -1,0 +1,315 @@
+
+
+/* User Profile Styles */
+
+.profile-container {
+  max-width: 800px;
+  margin: var(--space-xxl) auto;
+  padding: var(--space-xl);
+  font-family: var(--font-main);
+  position: relative;
+  background: var(--light-gradient);
+  border-radius: var(--radius-xl);
+}
+
+.profile-header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.profile-title {
+  font-family: var(--font-alt);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 800;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: var(--space-md);
+}
+
+.profile-card {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-md);
+  margin-bottom: var(--space-lg);
+  transition: all var(--transition-normal);
+}
+
+.profile-field {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-md);
+  align-items: center;
+}
+
+.profile-label {
+  font-weight: 600;
+  color: var(--dark-gray);
+  min-width: 150px;
+  margin-right: var(--space-md);
+}
+
+.profile-value {
+  color: var(--text);
+  flex: 1;
+}
+
+/* Form Elements */
+.profile-input, 
+.profile-modal-input,
+.profile-select {
+  flex: 1;
+  padding: var(--space-sm);
+  border: 1px solid var(--light-gray);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  transition: all var(--transition-fast);
+  background-color: var(--white);
+  color: var(--text);
+  height: 40px; /* Set a consistent height */
+  line-height: 24px; /* Improve text alignment */
+}
+
+.profile-input:focus, 
+.profile-modal-input:focus,
+.profile-select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+}
+
+/* Material UI Select Styling */
+.profile-select-container {
+  flex: 1;
+}
+
+/* Make MUI Select match regular input fields */
+.profile-select-container .MuiOutlinedInput-root {
+  border-radius: var(--radius-md);
+  font-family: var(--font-main);
+  font-size: 1rem;
+  background-color: var(--white);
+  height: 40px; /* Match the height of input fields */
+}
+
+.profile-select-container .MuiOutlinedInput-notchedOutline {
+  border: 1px solid var(--light-gray);
+  transition: all var(--transition-fast);
+}
+
+.profile-select-container .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: var(--medium-gray);
+}
+
+.profile-select-container .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--primary);
+  border-width: 1px;
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+}
+
+.profile-select-container .MuiSelect-select {
+  padding: var(--space-sm);
+  line-height: 24px; /* Match line-height with input fields */
+}
+
+.profile-select-container .MuiFormLabel-root {
+  display: none; /* Hide the label as we're using our own */
+}
+
+.profile-select-container .MuiMenuItem-root {
+  font-family: var(--font-main);
+  font-size: 1rem;
+}
+
+.profile-file-input {
+  flex: 1;
+  padding: var(--space-xs) 0;
+  color: var(--text);
+}
+
+/* Buttons */
+.profile-button {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  margin-right: var(--space-sm);
+  margin-top: var(--space-sm);
+  border: none;
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+}
+
+.profile-button-edit,
+.profile-button-save,
+.profile-button-confirm, 
+.profile-button-reset {
+  background: var(--primary-gradient);
+  color: var(--white);
+}
+
+.profile-button-confirm, 
+.profile-button-reset {
+  width: 100%;
+  margin-top: var(--space-md);
+}
+
+.profile-button-cancel {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.profile-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-button-edit:hover, 
+.profile-button-save:hover,
+.profile-button-confirm:hover,
+.profile-button-reset:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.profile-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-lg);
+  gap: var(--space-md);
+}
+
+/* Modal Styles */
+.profile-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
+
+.profile-modal-content {
+  background: var(--white);
+  padding: var(--space-xl);
+  border-radius: var(--radius-xl);
+  width: 90%;
+  max-width: 400px;
+  box-shadow: var(--shadow-xl);
+  animation: fadeIn 0.3s var(--transition-normal) forwards;
+}
+
+.profile-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-lg);
+}
+
+.profile-modal-header h5 {
+  font-family: var(--font-alt);
+  color: var(--primary);
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.profile-modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--medium-gray);
+  transition: color var(--transition-fast);
+}
+
+.profile-modal-close:hover {
+  color: var(--dark-gray);
+}
+
+.profile-modal-body {
+  margin-bottom: var(--space-md);
+}
+
+.profile-reset-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.profile-footer {
+  text-align: center;
+  margin-top: var(--space-md);
+}
+
+.profile-forgot-password {
+  background: none;
+  border: none;
+  color: var(--primary);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: color var(--transition-fast);
+}
+
+.profile-forgot-password:hover {
+  color: var(--accent);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .profile-container {
+    padding: var(--space-md);
+    margin: var(--space-lg) auto;
+  }
+
+  .profile-field {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .profile-label {
+    margin-bottom: var(--space-xs);
+    min-width: auto;
+    width: 100%;
+  }
+
+  .profile-input, 
+  .profile-value,
+  .profile-select-container {
+    width: 100%;
+  }
+
+  .profile-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .profile-button {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: var(--space-sm);
+  }
+  
+  .profile-modal-content {
+    width: 95%;
+    padding: var(--space-lg);
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.profile-card {
+  animation: fadeIn 0.6s var(--transition-normal) forwards;
+}
